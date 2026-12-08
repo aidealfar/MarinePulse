@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Payment & Checkout | MARINE PULSE</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-banner {
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(29, 127, 196, 0.55), rgba(10, 60, 110, 0.55)),
+                  url("images/ocean-bg.avif") center / cover no-repeat,
+                  linear-gradient(135deg, #d6edfb, #eaf6ff);
+      color: #ffffff;
+      padding: 34px 32px;
+      margin-bottom: 26px;
+    }
+    .page-banner h1 {
+      margin: 0 0 6px;
+      font-size: 1.9rem;
+      font-weight: 900;
+    }
+    .page-banner p {
+      margin: 0;
+      color: #eaf6ff;
+      font-size: 0.95rem;
+    }
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .checkout-card {
+      border-radius: 14px;
+      background-color: #ffffff;
+      padding: 22px;
+      box-shadow: 0 6px 18px rgba(15, 42, 67, 0.08);
+    }
+    .checkout-card h2 {
+      margin: 0 0 4px;
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+    .checkout-card .card-sub {
+      margin: 0 0 14px;
+      font-size: 0.85rem;
+      color: #35506b;
+    }
+    .summary-divider {
+      border: none;
+      border-top: 1px solid #e1eef8;
+      margin: 14px 0;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: #35506b;
+      margin-bottom: 6px;
+    }
+    .summary-item-name {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #0f2a43;
+      margin: 4px 0 10px;
+    }
+    .qty-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .qty-input {
+      width: 84px;
+      padding: 8px 10px;
+      border: 1.5px solid #cbe4f6;
+      border-radius: 8px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .price-lg {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: #1d7fc4;
+    }
+    .total-box {
+      border-radius: 10px;
+      background-color: #eaf6ff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .total-box .amount {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #0f2a43;
+    }
+    .pay-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 1.5px solid #cbe4f6;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .pay-option:hover {
+      border-color: #1d7fc4;
+    }
+    .pay-option input {
+      accent-color: #1d7fc4;
+    }
+    .pay-option.selected {
+      border-color: #1d7fc4;
+      background-color: #eaf6ff;
+    }
+    .card-fields {
+      display: none;
+      margin: 4px 0 12px;
+    }
+    .card-fields.open {
+      display: block;
+    }
+    .success-box {
+      display: none;
+      border-radius: 14px;
+      background-color: #ffffff;
+      padding: 28px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 42, 67, 0.08);
+    }
+    .success-box.show {
+      display: block;
+    }
+    .success-tick {
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4fc3f7, #1d7fc4 70%);
+      color: #ffffff;
+      font-size: 1.6rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1d7fc4;
+    }
+    .back-link:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge"><img src="images/logo.jpeg" alt="Marine Pulse logo" /></span>
+        <span class="brand-meta">
+          <span>MARINE PULSE</span>
+          <span class="brand-sub">Marine Saving Volunteers</span>
+        </span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navList">
+        Menu
+      </button>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-list" id="navList">
+          <li><a class="nav-link" href="index.html">Home</a></li>
+          <li><a class="nav-link" href="about.html">About Us</a></li>
+          <li><a class="nav-link" href="endangered.html">Endangered Marine Life</a></li>
+          <li><a class="nav-link" href="our-activities.html">Our Activities</a></li>
+          <li><a class="nav-link active" href="recycled.html">Recycled Products</a></li>
+          <li><a class="nav-link" href="get-involved.html">Get Involved</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-banner">
+      <h1>Product Payment &amp; Checkout</h1>
+      <p>Review your order and enter your delivery and payment details.</p>
+    </section>
+
+    <a class="back-link" href="recycled.html">&larr; Back to Recycled Products</a>
+
+    <div id="checkoutWrap" class="checkout-grid">
+      <!-- Order Summary -->
+      <aside class="checkout-card">
+        <h2>Order Summary</h2>
+        <p class="card-sub">Example order</p>
+        <hr class="summary-divider" />
+        <div class="summary-row"><span>Selected Item</span></div>
+        <p class="summary-item-name" id="summaryItemName">recycled net pouch</p>
+        <div class="qty-row">
+          <span class="price-lg" id="summaryUnitPrice">RM 25.00</span>
+          <label class="field-label" for="qtyInput" style="margin-bottom:0">Quantity
+            <input class="qty-input" id="qtyInput" type="number" min="1" max="99" value="1" />
+          </label>
+        </div>
+        <hr class="summary-divider" />
+        <div class="total-box">
+          <div>
+            <div class="stat-label">Total Price</div>
+            <div class="card-note" id="totalBreakdown">RM 25.00 &times; 1</div>
+          </div>
+          <div class="amount" id="totalPrice">RM 25.00</div>
+        </div>
+        <p class="card-note" style="margin-top:12px">
+          Every purchase funds our beach clean-ups and marine conservation activities in Terengganu.
+        </p>
+      </aside>
+
+      <!-- Customer & Payment Form -->
+      <section class="checkout-card">
+        <h2>Customer &amp; Payment Details</h2>
+        <form id="checkoutForm">
+          <div class="field-group">
+            <label class="field-label" for="custName">Full Name</label>
+            <input class="input-field" id="custName" type="text" placeholder="Enter your full name" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custEmail">Email</label>
+            <input class="input-field" id="custEmail" type="email" placeholder="e.g. name@example.com" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custPhone">Phone Number</label>
+            <input class="input-field" id="custPhone" type="tel" placeholder="e.g. 012-345 6789" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="custAddress">Delivery Address</label>
+            <input class="input-field" id="custAddress" type="text" placeholder="Street address, city, postcode and state" required />
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">Payment Method</span>
+            <label class="pay-option selected">
+              <input type="radio" name="payMethod" value="Online Banking (FPX)" checked />
+              Online Banking FPX
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="E-Wallet (Touch 'n Go)" />
+              E-Wallet (Touch 'n Go)
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Credit/Debit Card" />
+              Credit/Debit Card
+            </label>
+
+            <div class="card-fields" id="cardFields">
+              <div class="field-group">
+                <label class="field-label" for="cardNumber">Card Number</label>
+                <input class="input-field" id="cardNumber" type="text" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cardExpiry">Expiry Date</label>
+                <input class="input-field" id="cardExpiry" type="text" placeholder="MM/YY" maxlength="5" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="cardCvv">CVV</label>
+                <input class="input-field" id="cardCvv" type="password" placeholder="123" maxlength="4" />
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-teal btn-block" type="submit" id="payBtn">Complete Payment</button>
+        </form>
+        <div class="log-box" id="checkoutStatus">
+          Thank you for Your purchase
+        </div>
+      </section>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="success-box" id="successBox">
+      <div class="success-tick">&#10003;</div>
+      <h2 class="card-title card-title-lg">Payment Successful (Test)</h2>
+      <p class="card-copy" id="successDetails"></p>
+      <p class="card-note">Thank you for Your purchase</p>
+      <div class="action-row" style="justify-content:center; margin-top:16px">
+        <a class="btn btn-teal" href="recycled.html">Continue Shopping</a>
+        <a class="btn btn-sky" href="index.html" style="border-color:#1d7fc4">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <span class="brand-badge"><img src="images/logo.jpeg" alt="Marine Pulse logo" /></span>
+          <span>MARINE PULSE</span>
+        </a>
+        <p class="footer-motto">Our Ocean. Brighter Future.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Quick Links</h2>
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="our-activities.html">Our Activities</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Contact Us</h2>
+        <ul class="footer-list">
+          <li><a href="mailto:marinepulse@gmail.com">marinepulse@gmail.com</a></li>
+          <li>Location: Terengganu, Malaysia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">
+      2026 MarinePulse .All rights reserved.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const PRODUCT_DEFAULT = "recycled net pouch";
+      const DEFAULT_PRICE = 25.0;
+
+      // Product data carried over from the recycled.html link
+      // e.g. checkout.html?product=Recycled%20Net%20Pouch&price=25
+      const params = new URLSearchParams(window.location.search);
+      const productName = params.get("product") || PRODUCT_DEFAULT;
+      const UNIT_PRICE = parseFloat(params.get("price")) || DEFAULT_PRICE;
+
+      const nameEl = document.getElementById("summaryItemName");
+      const qtyEl = document.getElementById("qtyInput");
+      const unitEl = document.getElementById("summaryUnitPrice");
+      const totalEl = document.getElementById("totalPrice");
+      const breakdownEl = document.getElementById("totalBreakdown");
+
+      document.title = "Checkout: " + productName + " | MARINE PULSE";
+      if (nameEl) nameEl.textContent = productName;
+
+      function updateTotal() {
+        let qty = parseInt(qtyEl.value, 10);
+        if (isNaN(qty) || qty < 1) qty = 1;
+        if (qty > 99) qty = 99;
+        qtyEl.value = qty;
+        const total = qty * UNIT_PRICE;
+        unitEl.textContent = "RM " + UNIT_PRICE.toFixed(2);
+        breakdownEl.innerHTML = "RM " + UNIT_PRICE.toFixed(2) + " &times; " + qty;
+        totalEl.textContent = "RM " + total.toFixed(2);
+      }
+
+      if (qtyEl) {
+        qtyEl.addEventListener("input", updateTotal);
+        updateTotal();
+      }
+
+      // Payment method selection
+      const payOptions = document.querySelectorAll(".pay-option");
+      const cardFields = document.getElementById("cardFields");
+      payOptions.forEach(function (option) {
+        option.addEventListener("click", function () {
+          payOptions.forEach(function (o) { o.classList.remove("selected"); });
+          option.classList.add("selected");
+          option.querySelector("input").checked = true;
+          if (cardFields) {
+            cardFields.classList.toggle("open", option.querySelector("input").value === "Credit/Debit Card");
+          }
+        });
+      });
+
+      // Checkout submit (local test only, no database)
+      const form = document.getElementById("checkoutForm");
+      const statusBox = document.getElementById("checkoutStatus");
+
+      if (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const name = document.getElementById("custName").value.trim();
+          const email = document.getElementById("custEmail").value.trim();
+          const phone = document.getElementById("custPhone").value.trim();
+          const address = document.getElementById("custAddress").value.trim();
+          const qty = parseInt(qtyEl.value, 10) || 1;
+          const total = qty * UNIT_PRICE;
+          const methodInput = document.querySelector("input[name='payMethod']:checked");
+          const method = methodInput ? methodInput.value : "Online Banking (FPX)";
+
+          if (!name || !email || !phone || !address) return;
+
+          // Save to the same local storage store used by the site
+          try {
+            const KEY = "marinePulseDegreeData";
+            const data = JSON.parse(localStorage.getItem(KEY) || "{}");
+            data.orders = Array.isArray(data.orders) ? data.orders : [];
+            data.orders.push({
+              product: productName,
+              unitPrice: UNIT_PRICE,
+              quantity: qty,
+              total: total,
+              name: name,
+              email: email,
+              phone: phone,
+              address: address,
+              method: method,
+              date: new Date().toISOString()
+            });
+            localStorage.setItem(KEY, JSON.stringify(data));
+          } catch (e) {
+            // Ignore storage errors in test mode
+          }
+
+          document.getElementById("checkoutWrap").style.display = "none";
+          document.querySelector(".back-link").style.display = "none";
+          const successBox = document.getElementById("successBox");
+          document.getElementById("successDetails").textContent =
+            "Thank you, " + name + "! Your test order of " + qty + " x " + productName +
+            " (RM " + total.toFixed(2) + ") via " + method + " has been recorded in your browser.";
+          successBox.classList.add("show");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
